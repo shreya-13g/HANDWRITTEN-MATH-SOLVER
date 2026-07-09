@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Handwritten Digit Recognizer</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial, Helvetica, sans-serif;
+
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+        }
+
+        .container{
+
+            width:500px;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            box-shadow:0px 10px 25px rgba(0,0,0,0.25);
+
+        }
+
+        h1{
+
+            color:#222;
+
+            margin-bottom:10px;
+
+        }
+
+        p{
+
+            color:#666;
+
+            margin-bottom:20px;
+
+        }
+
+        canvas{
+
+            border:3px solid #444;
+
+            border-radius:12px;
+
+            background:white;
+
+            cursor:crosshair;
+
+        }
+
+        .buttons{
+
+            margin-top:20px;
+
+        }
+
+        button{
+
+            padding:12px 25px;
+
+            border:none;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            font-size:17px;
+
+            margin:8px;
+
+            transition:0.3s;
+
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+
+        }
+
+        #predictBtn{
+
+            background:#2196F3;
+
+            color:white;
+
+        }
+
+        #clearBtn{
+
+            background:#f44336;
+
+            color:white;
+
+        }
+
+        #prediction{
+
+            margin-top:25px;
+
+            font-size:24px;
+
+            font-weight:bold;
+
+            color:#222;
+
+            line-height:45px;
+
+        }
+
+        .footer{
+
+            margin-top:25px;
+
+            color:gray;
+
+            font-size:14px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🤖 Handwritten Digit Recognizer</h1>
+
+<p>Draw any digit from <b>0 - 9</b></p>
+
+<canvas id="canvas" width="280" height="280"></canvas>
+
+<div class="buttons">
+
+<button id="clearBtn" onclick="clearCanvas()">
+🧹 Clear
+</button>
+
+<button id="predictBtn" onclick="predictDigit()">
+🔍 Predict
+</button>
+
+</div>
+
+<div id="prediction"></div>
+
+<div class="footer">
+
+Built with ❤️ using Flask + TensorFlow + CNN
+
+</div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+
+const ctx = canvas.getContext("2d");
+
+ctx.fillStyle="white";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.strokeStyle="black";
+ctx.lineWidth=15;
+ctx.lineCap="round";
+
+let drawing=false;
+
+canvas.addEventListener("mousedown",startDrawing);
+canvas.addEventListener("mouseup",stopDrawing);
+canvas.addEventListener("mouseleave",stopDrawing);
+canvas.addEventListener("mousemove",draw);
+
+function startDrawing(){
+
+    drawing=true;
+
+}
+
+function stopDrawing(){
+
+    drawing=false;
+
+    ctx.beginPath();
+
+}
+
+function draw(e){
+
+    if(!drawing)
+        return;
+
+    const rect=canvas.getBoundingClientRect();
+
+    const x=e.clientX-rect.left;
+
+    const y=e.clientY-rect.top;
+
+    ctx.lineTo(x,y);
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,y);
+
+}
+
+function clearCanvas(){
+
+    ctx.fillStyle="white";
+
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    document.getElementById("prediction").innerHTML="";
+
+    ctx.beginPath();
+
+}
+
+async function predictDigit(){
+
+    const image=canvas.toDataURL("image/png");
+
+    const response=await fetch("/predict",{
+
+        method:"POST",
+
+        headers:{
+
+            "Content-Type":"application/json"
+
+        },
+
+        body:JSON.stringify({
+
+            image:image
+
+        })
+
+    });
+
+    const result=await response.json();
+
+    if(result.error){
+
+        document.getElementById("prediction").innerHTML=
+        "<span style='color:red;'>"+result.error+"</span>";
+
+        return;
+
+    }
+
+    document.getElementById("prediction").innerHTML=`
+
+    <div style="font-size:32px;color:#2196F3;">
+        Prediction : ${result.prediction}
+    </div>
+
+    <div style="font-size:24px;color:green;margin-top:10px;">
+        Confidence : ${result.confidence}%
+    </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+
+</html>
