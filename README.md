@@ -6,13 +6,13 @@ A Machine Learning web application that recognizes handwritten digits (0–9) us
 
 ## 📌 Features
 
-- ✍️ Draw handwritten digits on a canvas
-- 🧠 CNN-based digit recognition
-- 📊 Displays prediction confidence
-- 🌐 Flask web application
-- 🎨 Interactive and user-friendly interface
-- 💾 Trained on the MNIST dataset
-- 📈 Includes Confusion Matrix and Classification Report
+- ✍️ Draw handwritten digits directly on the canvas
+- 🧠 CNN-based digit recognition using TensorFlow/Keras
+- 📊 Displays prediction confidence score
+- 🌐 Interactive Flask web application
+- 🎨 Clean and responsive user interface
+- 💾 Trained on the MNIST handwritten digit dataset
+- 📈 Includes Confusion Matrix and Classification Report for evaluation
 
 ---
 
@@ -30,8 +30,8 @@ A Machine Learning web application that recognizes handwritten digits (0–9) us
 ### Machine Learning
 - TensorFlow
 - Keras
-- OpenCV
 - NumPy
+- OpenCV
 - Scikit-learn
 - Matplotlib
 
@@ -40,7 +40,7 @@ A Machine Learning web application that recognizes handwritten digits (0–9) us
 ## 📂 Project Structure
 
 ```
-handwritten-digit-recognizer/
+HANDWRITTEN-MATH-SOLVER/
 │
 ├── app.py
 ├── train_model.py
@@ -48,36 +48,38 @@ handwritten-digit-recognizer/
 ├── requirements.txt
 ├── README.md
 │
+├── dataset/
+│   ├── train-images.idx3-ubyte
+│   ├── train-labels.idx1-ubyte
+│   ├── t10k-images.idx3-ubyte
+│   └── t10k-labels.idx1-ubyte
+│
+├── notebooks/
+│   └── data_loading.ipynb
+│
 ├── templates/
 │   └── index.html
 │
-├── screenshots/
-│   ├── home.png
-│   ├── prediction.png
-│   ├── confusion_matrix.png
-│   ├── accuracy_graph.png
-│   └── loss_graph.png
-│
-└── notebook.ipynb (Optional)
+└── .gitignore
 ```
 
 ---
 
 ## 🚀 Installation
 
-### Clone the repository
+### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/handwritten-digit-recognizer.git
+git clone https://github.com/shreya-13g/HANDWRITTEN-MATH-SOLVER.git
 ```
 
-Move into the project folder
+### 2️⃣ Navigate to the project folder
 
 ```bash
-cd handwritten-digit-recognizer
+cd HANDWRITTEN-MATH-SOLVER
 ```
 
-Install dependencies
+### 3️⃣ Install the required libraries
 
 ```bash
 pip install -r requirements.txt
@@ -87,7 +89,7 @@ pip install -r requirements.txt
 
 ## ▶️ Train the Model
 
-Run:
+Run the following command:
 
 ```bash
 python train_model.py
@@ -95,16 +97,18 @@ python train_model.py
 
 This will:
 
-- Download the MNIST dataset
+- Download the MNIST dataset (if needed)
 - Train the CNN model
-- Evaluate the model
+- Evaluate model performance
 - Generate the Confusion Matrix
-- Generate the Accuracy and Loss graphs
+- Display Accuracy and Loss graphs
 - Save the trained model as `digit_classifier.keras`
 
 ---
 
-## ▶️ Run the Application
+## ▶️ Run the Web Application
+
+Start the Flask server:
 
 ```bash
 python app.py
@@ -116,49 +120,43 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
+Draw a digit on the canvas and click **Predict** to see the predicted digit and its confidence score.
+
 ---
 
-## 📊 Model Architecture
+## 🧠 CNN Model Architecture
 
 ```
-Input Image (28×28×1)
-
-↓
-
-Conv2D (32 Filters)
-
-↓
-
+Input Image (28 × 28 × 1)
+        │
+        ▼
+Conv2D (32 Filters, ReLU)
+        │
+        ▼
 MaxPooling2D
-
-↓
-
-Conv2D (64 Filters)
-
-↓
-
+        │
+        ▼
+Conv2D (64 Filters, ReLU)
+        │
+        ▼
 MaxPooling2D
-
-↓
-
+        │
+        ▼
 Flatten
-
-↓
-
-Dense (128)
-
-↓
-
+        │
+        ▼
+Dense (128 Neurons, ReLU)
+        │
+        ▼
 Dropout (0.5)
-
-↓
-
-Output Layer (10 Classes)
+        │
+        ▼
+Dense (10 Neurons, Softmax)
 ```
 
 ---
 
-## 📈 Model Evaluation
+## 📊 Model Evaluation
 
 The model is evaluated using:
 
@@ -168,48 +166,19 @@ The model is evaluated using:
 - Accuracy Graph
 - Loss Graph
 
----
-
-## 📷 Screenshots
-
-### Home Page
-
-(Add screenshot here)
-
----
-
-### Prediction Result
-
-(Add screenshot here)
-
----
-
-### Confusion Matrix
-
-(Add screenshot here)
-
----
-
-### Accuracy Graph
-
-(Add screenshot here)
-
----
-
-### Loss Graph
-
-(Add screenshot here)
+The trained CNN achieves high accuracy on the MNIST handwritten digit dataset and provides real-time predictions through a Flask web interface.
 
 ---
 
 ## 🔮 Future Improvements
 
-- Upload handwritten images for prediction
-- Better preprocessing for browser-drawn digits
+- Improve preprocessing for better digit recognition
+- Add image upload functionality
+- Support handwritten mathematical expressions
 - Dark mode interface
-- Mobile responsive UI
-- Support for handwritten mathematical expressions
-- Deploy the application online
+- Mobile responsive design
+- Deploy the application using Render or Railway
+- Add user authentication and prediction history
 
 ---
 
@@ -217,12 +186,16 @@ The model is evaluated using:
 
 **Shreya Gupta**
 
-B.Tech CSE (AI & ML)
+B.Tech Computer Science (AI & ML)
 
-UPES Dehradun
+UPES, Dehradun
+
+GitHub: https://github.com/shreya-13g
 
 ---
 
-## ⭐ If you like this project
+## ⭐ Support
 
-Please consider giving it a ⭐ on GitHub.
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+It motivates me to build more exciting AI and Machine Learning projects.
